@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -337,3 +337,4 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
     </section>
   );
 }
+
