@@ -8,7 +8,6 @@ export const routing = defineRouting({
     mode: "always",
     prefixes: {
       en: "/en",
-      vi: "/vi",
     },
   },
 });
