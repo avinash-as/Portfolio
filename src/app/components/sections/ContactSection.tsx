@@ -25,7 +25,6 @@ import {
   Field,
   FieldError,
   FieldGroup,
-  FieldLabel,
 } from "@/components/ui/field";
 import {
   InputGroup,
@@ -212,7 +211,7 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
   return (
     <section className="flex flex-col gap-y-10">
       <h1 itemProp="contact" className="topic">
-        {dContactPage("title")}
+        Contact
       </h1>
 
       <div className="flex flex-col md:flex-row gap-10">
@@ -259,7 +258,7 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
 
         <Card className="w-full md:max-w-md">
           <CardHeader>
-            <CardTitle>{dContactPage("contact.title")}</CardTitle>
+            <CardTitle>Contact</CardTitle>
             <CardDescription></CardDescription>
             <CardAction>
               <Field orientation="horizontal">
@@ -275,7 +274,7 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
 
                     sessionStorage.removeItem(STORAGE_KEY);
                   }}>
-                  {dContactPage("contact.btnReset")}
+                  Reset
                 </Button>
               </Field>
             </CardAction>
@@ -295,9 +294,6 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
                       field.state.meta.isTouched && !field.state.meta.isValid;
                     return (
                       <Field data-invalid={isInvalid}>
-                        <FieldLabel htmlFor={field.name}>
-                          {dContactPage("contact.email")}
-                        </FieldLabel>
                         <Input
                           id={field.name}
                           name={field.name}
@@ -306,12 +302,7 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
                           onBlur={field.handleBlur}
                           onChange={(e) => field.handleChange(e.target.value)}
                           aria-invalid={isInvalid}
-                          placeholder={dContactPage("contact.placeholderEmail")}
-                          autoComplete="off"
                         />
-                        {isInvalid && (
-                          <FieldError errors={field.state.meta.errors} />
-                        )}
                       </Field>
                     );
                   }}
@@ -323,9 +314,6 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
                       field.state.meta.isTouched && !field.state.meta.isValid;
                     return (
                       <Field data-invalid={isInvalid}>
-                        <FieldLabel htmlFor={field.name}>
-                          {dContactPage("contact.topic")}
-                        </FieldLabel>
                         <Input
                           id={field.name}
                           name={field.name}
@@ -334,12 +322,7 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
                           onBlur={field.handleBlur}
                           onChange={(e) => field.handleChange(e.target.value)}
                           aria-invalid={isInvalid}
-                          placeholder={dContactPage("contact.placeholderTopic")}
-                          autoComplete="off"
                         />
-                        {isInvalid && (
-                          <FieldError errors={field.state.meta.errors} />
-                        )}
                       </Field>
                     );
                   }}
@@ -358,9 +341,7 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
                             value={field.state.value}
                             onBlur={field.handleBlur}
                             onChange={(e) => field.handleChange(e.target.value)}
-                            placeholder={dContactPage(
-                              "contact.placeholderMessage"
-                            )}
+                            placeholder=""
                             rows={6}
                             className="min-h-24 resize-none"
                             aria-invalid={isInvalid}
@@ -387,13 +368,13 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
               {isPending && (
                 <Button disabled variant="secondary">
                   <Spinner data-icon="inline-start" />
-                  {d("Pending")}
+                  Pending
                 </Button>
               )}
 
               {!isPending && (
                 <Button type="submit" form="bug-report-form">
-                  {dContactPage("contact.btnSubmit")}
+                  Send
                 </Button>
               )}
             </Field>
