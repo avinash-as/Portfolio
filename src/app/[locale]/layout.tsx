@@ -35,7 +35,6 @@ export async function generateMetadata({
       canonical: `/${locale}`,
       languages: {
         "en-US": "/en",
-        "vi-VN": "/vi",
       },
     },
     icons: {
@@ -72,7 +71,7 @@ export async function generateMetadata({
 }
 
 const roboto_mono = Roboto_Mono({
-  subsets: ["latin", "vietnamese"],
+  subsets: ["latin"],
   display: "swap",
 });
 

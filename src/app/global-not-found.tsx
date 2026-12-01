@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const roboto_mono = Roboto_Mono({
-  subsets: ["latin", "vietnamese"],
+  subsets: ["latin"],
   display: "swap",
 });
 

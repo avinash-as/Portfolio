@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: t(`${project}.description`),
       url: `${baseUrl}/${locale}/projects/${project}`,
       siteName: "Avinash Yadav Portfolio",
-      locale: locale === "vi" ? "vi_VN" : "en_US",
+      locale: "en_US",
       type: "article",
       authors: "Avinash Yadav",
       images: [

@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
   ];
 
-  const languages = ["en", "vi"];
+  const languages = ["en"];
 
   const sitemap: MetadataRoute.Sitemap = [];
 
@@ -31,7 +31,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: {
           languages: {
             en: `${baseUrl}/en${route}`,
-            vi: `${baseUrl}/vi${route}`,
           },
         },
       });

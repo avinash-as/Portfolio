@@ -7,16 +7,12 @@ import { usePathname } from "@/i18n/navigation";
 function LanguageSwitcher() {
   const locale = useLocale();
 
-  const pathname = usePathname();
-
-  const nextLocale = locale === "vi" ? "en" : "vi";
-
-  const targetUrl = `/${nextLocale}${pathname === "/" ? "" : pathname}`;
+  const targetUrl = "/en";
 
   return (
     <Button variant="outline" asChild>
       <a href={targetUrl} className="font-extrabold text-main">
-        {locale === "vi" ? "EN" : "VI"}
+        EN
       </a>
     </Button>
   );
