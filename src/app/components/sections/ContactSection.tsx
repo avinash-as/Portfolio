@@ -12,16 +12,6 @@ import { ContactList } from "@/app/configs/contact";
 import { Button } from "@/components/ui/button";
 
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import {
   Field,
   FieldError,
   FieldGroup,
@@ -256,130 +246,90 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
           })}
         </div>
 
-        <Card className="w-full md:max-w-md">
-          <CardHeader>
-            <CardTitle>Contact</CardTitle>
-            <CardDescription></CardDescription>
-            <CardAction>
-              <Field orientation="horizontal">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => {
-                    form.reset({
-                      email: "",
-                      message: "",
-                      topic: "",
-                    });
-
-                    sessionStorage.removeItem(STORAGE_KEY);
-                  }}>
-                  Reset
-                </Button>
-              </Field>
-            </CardAction>
-          </CardHeader>
-          <CardContent>
-            <form
-              id="bug-report-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                form.handleSubmit();
-              }}>
-              <FieldGroup>
-                <form.Field
-                  name="email"
-                  children={(field) => {
-                    const isInvalid =
-                      field.state.meta.isTouched && !field.state.meta.isValid;
-                    return (
-                      <Field data-invalid={isInvalid}>
-                        <Input
+        <div className="flex flex-col gap-y-10">
+          <form
+            id="bug-report-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              form.handleSubmit();
+            }}>
+            <FieldGroup>
+              <form.Field
+                name="email"
+                children={(field) => {
+                  const isInvalid =
+                    field.state.meta.isTouched && !field.state.meta.isValid;
+                  return (
+                    <Field data-invalid={isInvalid}>
+                      <Input
+                        id={field.name}
+                        name={field.name}
+                        type="email"
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        aria-invalid={isInvalid}
+                      />
+                    </Field>
+                  );
+                }}
+              />
+              <form.Field
+                name="topic"
+                children={(field) => {
+                  const isInvalid =
+                    field.state.meta.isTouched && !field.state.meta.isValid;
+                  return (
+                    <Field data-invalid={isInvalid}>
+                      <Input
+                        id={field.name}
+                        name={field.name}
+                        type="text"
+                        value={field.state.value}
+                        onBlur={field.handleBlur}
+                        onChange={(e) => field.handleChange(e.target.value)}
+                        aria-invalid={isInvalid}
+                      />
+                    </Field>
+                  );
+                }}
+              />
+              <form.Field
+                name="message"
+                children={(field) => {
+                  const isInvalid =
+                    field.state.meta.isTouched && !field.state.meta.isValid;
+                  return (
+                    <Field data-invalid={isInvalid}>
+                      <InputGroup>
+                        <InputGroupTextarea
                           id={field.name}
                           name={field.name}
-                          type="email"
                           value={field.state.value}
                           onBlur={field.handleBlur}
                           onChange={(e) => field.handleChange(e.target.value)}
+                          placeholder=""
+                          rows={6}
+                          className="min-h-24 resize-none"
                           aria-invalid={isInvalid}
                         />
-                      </Field>
-                    );
-                  }}
-                />
-                <form.Field
-                  name="topic"
-                  children={(field) => {
-                    const isInvalid =
-                      field.state.meta.isTouched && !field.state.meta.isValid;
-                    return (
-                      <Field data-invalid={isInvalid}>
-                        <Input
-                          id={field.name}
-                          name={field.name}
-                          type="text"
-                          value={field.state.value}
-                          onBlur={field.handleBlur}
-                          onChange={(e) => field.handleChange(e.target.value)}
-                          aria-invalid={isInvalid}
-                        />
-                      </Field>
-                    );
-                  }}
-                />
-                <form.Field
-                  name="message"
-                  children={(field) => {
-                    const isInvalid =
-                      field.state.meta.isTouched && !field.state.meta.isValid;
-                    return (
-                      <Field data-invalid={isInvalid}>
-                        <InputGroup>
-                          <InputGroupTextarea
-                            id={field.name}
-                            name={field.name}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(e) => field.handleChange(e.target.value)}
-                            placeholder=""
-                            rows={6}
-                            className="min-h-24 resize-none"
-                            aria-invalid={isInvalid}
-                          />
-                          <InputGroupAddon align="block-end">
-                            <InputGroupText className="tabular-nums">
-                              {field.state.value.length}/1000
-                            </InputGroupText>
-                          </InputGroupAddon>
-                        </InputGroup>
+                        <InputGroupAddon align="block-end">
+                          <InputGroupText className="tabular-nums">
+                            {field.state.value.length}/1000
+                          </InputGroupText>
+                        </InputGroupAddon>
+                      </InputGroup>
 
-                        {isInvalid && (
-                          <FieldError errors={field.state.meta.errors} />
-                        )}
-                      </Field>
-                    );
-                  }}
-                />
-              </FieldGroup>
-            </form>
-          </CardContent>
-          <CardFooter className="flex-col gap-2">
-            <Field>
-              {isPending && (
-                <Button disabled variant="secondary">
-                  <Spinner data-icon="inline-start" />
-                  Pending
-                </Button>
-              )}
-
-              {!isPending && (
-                <Button type="submit" form="bug-report-form">
-                  Send
-                </Button>
-              )}
-            </Field>
-          </CardFooter>
-        </Card>
+                      {isInvalid && (
+                        <FieldError errors={field.state.meta.errors} />
+                      )}
+                    </Field>
+                  );
+                }}
+              />
+            </FieldGroup>
+          </form>
+        </div>
       </div>
 
       {mode === "multi-page" && <BtnNavigatePage />}
