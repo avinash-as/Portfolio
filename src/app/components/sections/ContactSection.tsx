@@ -351,9 +351,6 @@ export default function ContactSection({ mode = "multi-page" }: Props) {
                       field.state.meta.isTouched && !field.state.meta.isValid;
                     return (
                       <Field data-invalid={isInvalid}>
-                        <FieldLabel htmlFor={field.name}>
-                          {dContactPage("contact.message")}
-                        </FieldLabel>
                         <InputGroup>
                           <InputGroupTextarea
                             id={field.name}
